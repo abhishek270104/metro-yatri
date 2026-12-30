@@ -1,4 +1,4 @@
-import type { City } from '../domain/types.ts';
+import type { City } from '../domain/types';
 
 /** Red and Yellow lines so far. */
 export const delhi: City = {

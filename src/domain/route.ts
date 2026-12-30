@@ -1,4 +1,4 @@
-import type { City } from './types.ts';
+import type { City } from './types';
 
 /** Fewest-stops route between two stations, or null if they are not connected. */
 export function findRoute(city: City, fromId: string, toId: string): string[] | null {

@@ -1,4 +1,4 @@
-import type { City } from './types.ts';
+import type { City } from './types';
 
 /** Fewest line changes needed to ride a route returned by findRoute. */
 export function countLineChanges(city: City, route: string[]): number {

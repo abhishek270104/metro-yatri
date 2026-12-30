@@ -1,6 +1,6 @@
-import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { Pressable, SectionList, StyleSheet, Text, View } from 'react-native';
+import { Pressable, SectionList, StatusBar, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { delhi } from './src/data/delhi';
 import { countLineChanges } from './src/domain/lineChanges';
 import { findRoute } from './src/domain/route';
@@ -11,13 +11,25 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 function describeTrip(route: string[]) {
   const changes = countLineChanges(delhi, route);
-  return `${plural(route.length - 1, 'stop')} · ${changes > 0 ? plural(changes, 'change') : 'no changes'}`;
+  return `${plural(route.length - 1, 'stop')} · ${
+    changes > 0 ? plural(changes, 'change') : 'no changes'
+  }`;
 }
 
 const names = new Map(delhi.stations.map((s) => [s.id, s.name]));
 const sections = delhi.lines.map((line) => ({ line, data: line.stationIds }));
 
 export default function App() {
+  return (
+    <SafeAreaProvider>
+      <StatusBar barStyle="dark-content" />
+      <TripPlanner />
+    </SafeAreaProvider>
+  );
+}
+
+function TripPlanner() {
+  const insets = useSafeAreaInsets();
   const [{ from, to }, setSelection] = useState<Selection>({ from: null, to: null });
   const route = from && to ? findRoute(delhi, from, to) : null;
   const onRoute = new Set(route ?? []);
@@ -31,19 +43,18 @@ export default function App() {
   const heading = !from
     ? 'Pick your starting station'
     : !to
-      ? `From ${names.get(from)}. Now pick your destination`
-      : `${names.get(from)} to ${names.get(to)}`;
+    ? `From ${names.get(from)}. Now pick your destination`
+    : `${names.get(from)} to ${names.get(to)}`;
 
   return (
-    <View style={styles.screen}>
-      <StatusBar style="dark" />
+    <View style={[styles.screen, { paddingTop: insets.top + 16 }]}>
       <Text style={styles.city}>Delhi Metro</Text>
       <Text style={styles.heading}>{heading}</Text>
       {route && <Text style={styles.trip}>{describeTrip(route)}</Text>}
       <SectionList
         sections={sections}
         keyExtractor={(id, index) => `${id}-${index}`}
-        contentContainerStyle={styles.list}
+        contentContainerStyle={[styles.list, { paddingBottom: insets.bottom + 16 }]}
         renderSectionHeader={({ section }) => (
           <Text style={[styles.line, { borderLeftColor: section.line.color }]}>
             {section.line.name}
@@ -74,11 +85,11 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#fff', paddingTop: 64 },
+  screen: { flex: 1, backgroundColor: '#fff' },
   city: { fontSize: 16, color: '#555', paddingHorizontal: 24, paddingBottom: 4 },
   heading: { fontSize: 22, fontWeight: '700', paddingHorizontal: 24 },
   trip: { fontSize: 16, color: '#555', paddingHorizontal: 24, paddingTop: 4 },
-  list: { paddingHorizontal: 24, paddingVertical: 16 },
+  list: { paddingHorizontal: 24, paddingTop: 16 },
   line: {
     fontSize: 15,
     fontWeight: '700',
