@@ -36,6 +36,8 @@ npm run typecheck
 npm run lint
 ```
 
+GitHub Actions runs the type check and tests on every push to `main` and on pull requests.
+
 ## City data
 
 Each city file in `src/data` records its source URL and the date it was checked.

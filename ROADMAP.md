@@ -4,7 +4,7 @@ One small, working step at a time. Tick a step only when tests and the type chec
 
 ## 1. Delhi
 - [x] Red and Yellow lines, fewest-stops route, line changes, first screen
-- [ ] GitHub Actions: tests and type check
+- [x] GitHub Actions: tests and type check
 - [ ] Blue Line and its Vaishali branch
 - [ ] Violet Line
 - [ ] Pink Line
