@@ -8,9 +8,14 @@ const route = (from: string, to: string) => {
   return found;
 };
 
-test('has 29 Red Line and 37 Yellow Line stations', () => {
-  expect(delhi.lines.map((l) => l.stationIds.length)).toEqual([29, 37]);
-  expect(delhi.stations.length).toBe(65);
+test('has the expected number of stations on each line', () => {
+  expect(delhi.lines.map((l) => [l.id, l.stationIds.length])).toEqual([
+    ['red', 29],
+    ['yellow', 37],
+    ['blue', 50],
+    ['blue-vaishali', 41],
+  ]);
+  expect(delhi.stations.length).toBe(121);
 });
 
 test('every line uses known stations and every station is on a line', () => {
@@ -43,4 +48,28 @@ test('changes once at Kashmere Gate between lines', () => {
 test('needs no change when staying on one line', () => {
   expect(countLineChanges(delhi, route('rithala', 'shahdara'))).toBe(0);
   expect(countLineChanges(delhi, ['rithala'])).toBe(0);
+});
+
+test('Blue Line meets the Yellow Line only at Rajiv Chowk', () => {
+  const on = (id: string) => delhi.lines.find((l) => l.id === id)?.stationIds ?? [];
+  expect(on('blue').filter((id) => on('yellow').includes(id))).toEqual(['rajiv-chowk']);
+  expect(on('blue').filter((id) => on('red').includes(id))).toEqual([]);
+});
+
+test('goes from the Red Line to Vaishali with two changes', () => {
+  const path = route('shahdara', 'vaishali');
+  expect(path).toContain('kashmere-gate');
+  expect(path).toContain('rajiv-chowk');
+  expect(path.length - 1).toBe(20);
+  expect(countLineChanges(delhi, path)).toBe(2);
+});
+
+test('Vaishali trains run through Yamuna Bank without a change', () => {
+  expect(countLineChanges(delhi, route('vaishali', 'rajiv-chowk'))).toBe(0);
+});
+
+test('crossing between the two Blue Line branches changes at Yamuna Bank', () => {
+  const path = route('laxmi-nagar', 'akshardham');
+  expect(path).toEqual(['laxmi-nagar', 'yamuna-bank', 'akshardham']);
+  expect(countLineChanges(delhi, path)).toBe(1);
 });

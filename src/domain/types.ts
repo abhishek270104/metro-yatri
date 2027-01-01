@@ -6,6 +6,10 @@ export type Line = {
   color: string;
   /** Station ids in travel order. */
   stationIds: string[];
+  /** For a branch: the station where it leaves the main line. Its trains also run the shared part. */
+  branchesAt?: string;
+  /** Where the data came from and when it was last checked. */
+  source: { urls: string[]; checkedOn: string };
 };
 
 export type City = {
@@ -13,6 +17,4 @@ export type City = {
   name: string;
   stations: Station[];
   lines: Line[];
-  /** Where the data came from and when it was last checked. */
-  source: { url: string; checkedOn: string };
 };

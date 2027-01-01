@@ -6,7 +6,7 @@ A plain React Native app (no Expo) for planning metro trips across Indian cities
 
 ## Working now
 
-- Delhi Red and Yellow lines: 65 stations, routes with a change at Kashmere Gate
+- Delhi Red, Yellow and Blue lines, including the Vaishali branch: 121 stations, with changes at Kashmere Gate, Rajiv Chowk and Yamuna Bank
 
 See [ROADMAP.md](ROADMAP.md) for what comes next.
 
@@ -40,4 +40,4 @@ GitHub Actions runs the type check and tests on every push to `main` and on pull
 
 ## City data
 
-Each city file in `src/data` records its source URL and the date it was checked.
+Each line in `src/data` records its source URLs and the date it was checked.

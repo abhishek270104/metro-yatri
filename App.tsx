@@ -17,7 +17,13 @@ function describeTrip(route: string[]) {
 }
 
 const names = new Map(delhi.stations.map((s) => [s.id, s.name]));
-const sections = delhi.lines.map((line) => ({ line, data: line.stationIds }));
+// A branch lists only its own stretch, since the shared stations already appear on the main line.
+const sections = delhi.lines.map((line) => ({
+  line,
+  data: line.branchesAt
+    ? line.stationIds.slice(line.stationIds.indexOf(line.branchesAt))
+    : line.stationIds,
+}));
 
 export default function App() {
   return (
