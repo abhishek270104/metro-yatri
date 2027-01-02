@@ -6,7 +6,7 @@ One small, working step at a time. Tick a step only when tests and the type chec
 - [x] Red and Yellow lines, fewest-stops route, line changes, first screen
 - [x] GitHub Actions: tests and type check
 - [x] Blue Line and its Vaishali branch
-- [ ] Violet Line
+- [x] Violet Line
 - [ ] Pink Line
 - [ ] Magenta Line
 - [ ] Green Line and its Kirti Nagar branch

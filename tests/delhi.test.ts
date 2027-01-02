@@ -14,8 +14,9 @@ test('has the expected number of stations on each line', () => {
     ['yellow', 37],
     ['blue', 50],
     ['blue-vaishali', 41],
+    ['violet', 34],
   ]);
-  expect(delhi.stations.length).toBe(121);
+  expect(delhi.stations.length).toBe(152);
 });
 
 test('every line uses known stations and every station is on a line', () => {
@@ -59,8 +60,8 @@ test('Blue Line meets the Yellow Line only at Rajiv Chowk', () => {
 test('goes from the Red Line to Vaishali with two changes', () => {
   const path = route('shahdara', 'vaishali');
   expect(path).toContain('kashmere-gate');
-  expect(path).toContain('rajiv-chowk');
-  expect(path.length - 1).toBe(20);
+  expect(path).toContain('mandi-house');
+  expect(path.length - 1).toBe(19);
   expect(countLineChanges(delhi, path)).toBe(2);
 });
 
@@ -72,4 +73,32 @@ test('crossing between the two Blue Line branches changes at Yamuna Bank', () =>
   const path = route('laxmi-nagar', 'akshardham');
   expect(path).toEqual(['laxmi-nagar', 'yamuna-bank', 'akshardham']);
   expect(countLineChanges(delhi, path)).toBe(1);
+});
+
+test('Violet Line shares stations with the other lines only at its interchanges', () => {
+  const on = (id: string) => delhi.lines.find((l) => l.id === id)?.stationIds ?? [];
+  const shared = (id: string) => on('violet').filter((s) => on(id).includes(s));
+  expect(shared('red')).toEqual(['kashmere-gate']);
+  expect(shared('yellow')).toEqual(['kashmere-gate', 'central-secretariat']);
+  expect(shared('blue')).toEqual(['mandi-house']);
+  expect(shared('blue-vaishali')).toEqual(['mandi-house']);
+});
+
+test('goes from the Blue Line to the Violet Line with one change at Mandi House', () => {
+  const path = route('indraprastha', 'khan-market');
+  expect(path).toEqual([
+    'indraprastha',
+    'supreme-court',
+    'mandi-house',
+    'janpath',
+    'central-secretariat',
+    'khan-market',
+  ]);
+  expect(countLineChanges(delhi, path)).toBe(1);
+});
+
+test('stays on the Violet Line from Mandi House to its last station', () => {
+  const path = route('mandi-house', 'raja-nahar-singh-ballabhgarh');
+  expect(path.length - 1).toBe(28);
+  expect(countLineChanges(delhi, path)).toBe(0);
 });

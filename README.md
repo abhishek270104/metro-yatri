@@ -6,7 +6,7 @@ A plain React Native app (no Expo) for planning metro trips across Indian cities
 
 ## Working now
 
-- Delhi Red, Yellow and Blue lines, including the Vaishali branch: 121 stations, with changes at Kashmere Gate, Rajiv Chowk and Yamuna Bank
+- Delhi Red, Yellow, Blue and Violet lines, including the Vaishali branch: 152 stations, with changes at Kashmere Gate, Rajiv Chowk, Mandi House, Central Secretariat and Yamuna Bank
 
 See [ROADMAP.md](ROADMAP.md) for what comes next.
 
